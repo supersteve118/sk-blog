@@ -35,6 +35,7 @@ def today_central(): return dt.datetime.now(TZ).date()
 def esc(s): return html.escape(str(s or ""), quote=True)
 
 def slugify(s):
+    s = str(s).replace("'", "").replace("\u2019", "")
     s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode()
     s = re.sub(r"[^a-zA-Z0-9]+", "-", s).strip("-").lower()
     return s
