@@ -12,16 +12,16 @@
 <meta property="og:title" content="Search | Stephan Kilgore | Sermons &amp; Writing">
 <meta property="og:description" content="Search Stephan Kilgore&#x27;s sermons and writing by keyword, Scripture or topic.">
 <meta property="og:url" content="https://blog.stephankilgore.com/search/">
-<meta property="og:image" content="https://lh3.googleusercontent.com/d/1PuhBVvWP7TJ-eqTOc5jXc7Br6XCeehV7=w1200">
+<meta property="og:image" content="https://lh3.googleusercontent.com/d/1_GSD-4WqsvYfsJ5AhxA0YLn7h1yleXlB=w1200-rj">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Search | Stephan Kilgore | Sermons &amp; Writing">
 <meta name="twitter:description" content="Search Stephan Kilgore&#x27;s sermons and writing by keyword, Scripture or topic.">
-<meta name="twitter:image" content="https://lh3.googleusercontent.com/d/1PuhBVvWP7TJ-eqTOc5jXc7Br6XCeehV7=w1200">
-<meta name="theme-color" content="#161513">
-<link rel="icon" href="https://lh3.googleusercontent.com/d/1dVVilzSoptF71ZvIl85N2_oql7bgFvSi=w64">
+<meta name="twitter:image" content="https://lh3.googleusercontent.com/d/1_GSD-4WqsvYfsJ5AhxA0YLn7h1yleXlB=w1200-rj">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="https://lh3.googleusercontent.com/d/15EAG3PfnXWFuCC__CoHiV13tLyZni-qn=w96"><link rel="apple-touch-icon" href="https://lh3.googleusercontent.com/d/15EAG3PfnXWFuCC__CoHiV13tLyZni-qn=w180">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@100..900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="alternate" type="application/rss+xml" title="Stephan Kilgore | Sermons &amp; Writing" href="/feed.xml">
 
@@ -29,7 +29,7 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap">
-<a class="brand" href="https://stephankilgore.com/" aria-label="Stephan Kilgore home"><img src="https://lh3.googleusercontent.com/d/1fF5QoGEFH1m8bqBN20F1GECfMs61XKgF=w240" alt="Stephan Kilgore" width="44" height="27"><span>Blog</span></a>
+<a class="brand" href="https://stephankilgore.com/"><img src="https://lh3.googleusercontent.com/d/1fF5QoGEFH1m8bqBN20F1GECfMs61XKgF=w240" alt="Stephan Kilgore" width="44" height="27"><span>Blog</span></a>
 <nav class="nav" aria-label="Main">
 <a href="/">All posts</a>
 <a href="/tags/" class="hide-sm">Topics</a>
@@ -53,7 +53,7 @@ fetch("/search.json").then(function(r){return r.json()}).then(function(items){
   var all=true;terms.forEach(function(w){var hit=0;if(t.indexOf(w)>-1)hit+=8;if(tg.indexOf(w)>-1)hit+=6;if(sc.indexOf(w)>-1)hit+=6;if(d.indexOf(w)>-1)hit+=3;var m=b.split(w).length-1;hit+=Math.min(m,5);if(!hit)all=false;s+=hit});
   if(t.indexOf(norm(q))>-1||sc.indexOf(norm(q))>-1)s+=10;return{it:it,s:all?s:0}}).filter(function(x){return x.s>0}).sort(function(a,b){return b.s-a.s});
  cnt.textContent=scored.length+" result"+(scored.length===1?"":"s")+" for \u201c"+q+"\u201d";
- res.innerHTML=scored.map(function(x){var p=x.it;return '<a class="card" href="'+p.url+'"><img class="thumb" src="'+p.image+'" alt="'+esc(p.title)+'" loading="lazy" width="1200" height="630"><div class="body"><span class="kicker">'+esc(p.kicker)+'</span><h3>'+esc(p.title)+'</h3><p>'+esc(p.description)+'</p><span class="meta">'+esc(p.date_text)+'</span></div></a>'}).join("")||'<p class="empty">No posts match yet. Try a topic below.</p>';
+ res.innerHTML=scored.map(function(x){var p=x.it;return '<a class="card" href="'+p.url+'"><img class="thumb" src="'+p.image+'" alt="'+esc(p.title)+'" loading="lazy" width="1200" height="630"><div class="body"><span class="kicker">'+esc(p.kicker)+'</span><h2>'+esc(p.title)+'</h2><p>'+esc(p.description)+'</p><span class="meta">'+esc(p.date_text)+'</span></div></a>'}).join("")||'<p class="empty">No posts match yet. Try a topic below.</p>';
 });
 })();
 </script><footer class="site-foot"><div class="wrap">
