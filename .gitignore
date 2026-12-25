@@ -1,0 +1,6 @@
+__pycache__/
+preview/
+.preview-build/
+carrd/
+build.before-*.py
+posts/*draft*
