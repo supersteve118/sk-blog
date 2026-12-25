@@ -26,8 +26,8 @@ TZ = dt.timezone(dt.timedelta(hours=-6))  # Central time; dates are what matter
 LOGO_LIGHT = "https://lh3.googleusercontent.com/d/1fF5QoGEFH1m8bqBN20F1GECfMs61XKgF=w240"
 LOGO_DARK = "https://lh3.googleusercontent.com/d/1eLzNMOWWZvmPRh_BmTr5Q9nWhxataSRl=w240"
 PORTRAIT = "https://lh3.googleusercontent.com/d/1KEweqVfpzvU_MmKxAueO_RbivY0PlvG_=w400"
-OG_DEFAULT = "https://lh3.googleusercontent.com/d/1PuhBVvWP7TJ-eqTOc5jXc7Br6XCeehV7=w1200"
-FAVICON = "https://lh3.googleusercontent.com/d/1dVVilzSoptF71ZvIl85N2_oql7bgFvSi=w64"
+OG_DEFAULT = "https://lh3.googleusercontent.com/d/1_GSD-4WqsvYfsJ5AhxA0YLn7h1yleXlB=w1200-rj"
+FAVICON = "https://lh3.googleusercontent.com/d/15EAG3PfnXWFuCC__CoHiV13tLyZni-qn=w96"
 SUBSCRIBE = "https://stephankilgore.com/subscribe"
 
 def today_central(): return dt.datetime.now(TZ).date()
@@ -135,10 +135,10 @@ def head(title, desc, canonical, image, jsonld, noindex=False, og_type="website"
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{esc(img)}">
-<meta name="theme-color" content="#161513">
-<link rel="icon" href="{FAVICON}">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="{FAVICON}"><link rel="apple-touch-icon" href="{FAVICON.replace(chr(61)+"w96", chr(61)+"w180")}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@100..900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="alternate" type="application/rss+xml" title="{esc(CFG['title'])}" href="/feed.xml">
 {extra}{ld}{ga}
@@ -149,7 +149,7 @@ def head(title, desc, canonical, image, jsonld, noindex=False, og_type="website"
 
 def header():
     return f"""<header class="site-head"><div class="wrap">
-<a class="brand" href="https://stephankilgore.com/" aria-label="Stephan Kilgore home"><img src="{LOGO_LIGHT}" alt="Stephan Kilgore" width="44" height="27"><span>Blog</span></a>
+<a class="brand" href="https://stephankilgore.com/"><img src="{LOGO_LIGHT}" alt="Stephan Kilgore" width="44" height="27"><span>Blog</span></a>
 <nav class="nav" aria-label="Main">
 <a href="/">All posts</a>
 <a href="/tags/" class="hide-sm">Topics</a>
@@ -184,7 +184,7 @@ def card(p, feature=False):
     if feature:
         return f"""<a class="feature" href="{p['url']}"><img src="{p['image']}" alt="{alt}" width="1200" height="630">
 <div class="body"><div class="card kicker" style="border:0;background:none;display:block"><span class="kicker">Latest · {kicker}</span></div>
-<h3>{esc(p['title'])}</h3><p>{esc(p['description'])}</p><p style="font-size:14px">{meta}</p><span class="btn">Read the post →</span></div></a>"""
+<h2>{esc(p['title'])}</h2><p>{esc(p['description'])}</p><p style="font-size:16px">{meta}</p><span class="btn">Read the post →</span></div></a>"""
     return f"""<a class="card" href="{p['url']}"><img class="thumb" src="{p['image']}" alt="{alt}" loading="lazy" width="1200" height="630">
 <div class="body"><span class="kicker">{kicker}</span><h3>{esc(p['title'])}</h3><p>{esc(p['description'])}</p><span class="meta">{meta}</span></div></a>"""
 
@@ -244,7 +244,7 @@ def page_post(p, posts, tags, draft_banner=False):
 <div class="post-meta">{''.join(meta)}</div>
 </div></header>"""
     if yt:
-        out += f"""<div class="video"><button class="yt" data-id="{esc(yt)}" data-title="{esc(p['title'])}" aria-label="Play the sermon video: {esc(p['title'])}">
+        out += f"""<div class="video"><button class="yt" data-id="{esc(yt)}" data-title="{esc(p['title'])}" aria-label="{'Watch the episode' if p['kind'] == 'podcast' else 'Watch the full sermon'}: {esc(p['title'])}">
 <img src="https://i.ytimg.com/vi/{esc(yt)}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"><span>▶ {'Watch the episode' if p['kind'] == 'podcast' else 'Watch the full sermon'}</span></span></button></div>"""
         if p["kind"] == "podcast":
             sp = p.get("spotify")
@@ -342,7 +342,7 @@ fetch("/search.json").then(function(r){{return r.json()}}).then(function(items){
   var all=true;terms.forEach(function(w){{var hit=0;if(t.indexOf(w)>-1)hit+=8;if(tg.indexOf(w)>-1)hit+=6;if(sc.indexOf(w)>-1)hit+=6;if(d.indexOf(w)>-1)hit+=3;var m=b.split(w).length-1;hit+=Math.min(m,5);if(!hit)all=false;s+=hit}});
   if(t.indexOf(norm(q))>-1||sc.indexOf(norm(q))>-1)s+=10;return{{it:it,s:all?s:0}}}}).filter(function(x){{return x.s>0}}).sort(function(a,b){{return b.s-a.s}});
  cnt.textContent=scored.length+" result"+(scored.length===1?"":"s")+" for \\u201c"+q+"\\u201d";
- res.innerHTML=scored.map(function(x){{var p=x.it;return '<a class="card" href="'+p.url+'"><img class="thumb" src="'+p.image+'" alt="'+esc(p.title)+'" loading="lazy" width="1200" height="630"><div class="body"><span class="kicker">'+esc(p.kicker)+'</span><h3>'+esc(p.title)+'</h3><p>'+esc(p.description)+'</p><span class="meta">'+esc(p.date_text)+'</span></div></a>'}}).join("")||'<p class="empty">No posts match yet. Try a topic below.</p>';
+ res.innerHTML=scored.map(function(x){{var p=x.it;return '<a class="card" href="'+p.url+'"><img class="thumb" src="'+p.image+'" alt="'+esc(p.title)+'" loading="lazy" width="1200" height="630"><div class="body"><span class="kicker">'+esc(p.kicker)+'</span><h2>'+esc(p.title)+'</h2><p>'+esc(p.description)+'</p><span class="meta">'+esc(p.date_text)+'</span></div></a>'}}).join("")||'<p class="empty">No posts match yet. Try a topic below.</p>';
 }});
 }})();
 </script>""" + footer()

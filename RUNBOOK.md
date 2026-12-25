@@ -87,7 +87,20 @@ or it still has `draft: true`, stop quietly (if a draft is waiting, remind Steph
 needs his "publish"). Otherwise put it in `posts/` without the `sermon-` prefix, `python3 build.py`,
 push the post and the changed `docs/` files, confirm the live link loads, and send Stephan one line
 with the link.
-   stephankilgore.com's "From the blog" section updates by itself from `latest.json`.
+   stephankilgore.com's Blog page and "From the blog" section update by themselves from `latest.json`.
+
+## The main site (redesigned and launched December 25, 2026)
+
+- stephankilgore.com is still Carrd site 5593179486913323. Its Blog page (stephankilgore.com/blog) and the
+  home page "From the blog" section fill themselves from `latest.json`. The Blog link is already in every
+  menu. There is **no hidden-blog CSS rule to remove any more** and nothing to publish in Carrd when posts go live.
+- 7 Minutes of Manhood podcast links: once Stephan's own YouTube, Spotify and Apple Podcasts pages have the
+  episodes, open Carrd section "Global Scripts", find `var PODCAST={` and paste each address between its
+  quotes. A button appears on the 7 Minutes of Manhood page for each one filled in. Publish to stephankilgore.com.
+- Short links: one Carrd redirect sends stephankilgore.com/anything to the site, and "Global Scripts"
+  (`var WORDS=`) decides where each word goes. Add new words there, not in Carrd's redirect list.
+- Look: Geist typeface; black #0a0a0a, white, soft white #f5f4f1, burnt orange #c2452a.
+- Yesterday's look is saved in Carrd as an offline draft (8232179823958256). Do not publish it.
 
 ## Posts Stephan writes himself
 
