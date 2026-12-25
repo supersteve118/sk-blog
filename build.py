@@ -231,7 +231,10 @@ def page_post(p, posts, tags, draft_banner=False):
     kicker = esc(kick(p))
     meta = [f"<span>{fmt_date(p['date'])}</span>", f"<span>{p['minutes']} min read</span>"]
     if p.get("scripture"): meta.insert(1, f"<span><strong>{esc(p['scripture'])}</strong></span>")
-    if p.get("preached_at"): meta.append(f"<span>Preached at {esc(p['preached_at'])}</span>")
+    if p.get("preached_at"):
+        pd = p.get("preached")
+        pd = pd if isinstance(pd, dt.date) or not pd else dt.date.fromisoformat(str(pd))
+        meta.append(f"<span>Preached {('on ' + fmt_date(pd) + ' ') if pd else ''}at {esc(p['preached_at'])}</span>")
     out += f"""<main id="main"><article>
 <header class="post-head"><div class="wrap">
 <p class="crumbs"><a href="/">Blog</a> / {'<a href="/tags/'+slugify(p['series'])+'/">'+esc(p['series'])+'</a> / ' if p.get('series') else ''}<span aria-current="page">{esc(p['title'])}</span></p>
