@@ -67,23 +67,26 @@ Load the `my-writing-style` skill first. Rules that never bend:
 2. Publish it as a private Claude artifact titled "Blog preview: <title>" (new one each week).
 3. Send Stephan ONE message: the preview link, the title, the search phrase it targets, the tags,
    and: "Reply **publish** to put it live, or tell me what to change."
-   Commit the draft to the repo (drafts are never built into `docs/`).
+   Save the draft to that Drive folder as `sermon-<filename>` (never commit drafts to the public repo).
 
 ## 4. Publish (only after he replies "publish")
 
 1. Apply any changes he asked for. Set `draft: false`.
-2. **Before its Wednesday** (the usual case): push only the post file to `main` with the message
-   "Approved: <title>" and reply: "Approved. It goes live Wednesday morning." The build skips posts dated
-   after today, so nothing shows early. The Wednesday scheduled task publishes it.
+2. **Before its Wednesday** (the usual case): do NOT push it to GitHub yet (the repo is public). Upload
+   the approved file to the private Drive folder "SK Blog - Scheduled 7MM posts (do not share)"
+   (id 1gBBKQganAjECJJhleqeaGXaROKAaHgxe) as `sermon-<filename>` (replace any older copy for that date),
+   and reply: "Approved. It goes live Wednesday morning." The Wednesday scheduled task publishes it.
 3. **On or after its Wednesday** (he approved late): `python3 build.py`, check `docs/<slug>/index.html`
    exists and `docs/sitemap.xml` lists it, push the post and the changed `docs/` files, open
    https://blog.stephankilgore.com/<slug>/ to confirm it loads, then reply with the link.
 
 ## 5. Wednesday publish (scheduled task)
 
-Today (Central) = D, a Wednesday. If `posts/` has no file starting with D, or that post still has
-`draft: true`, stop quietly. Otherwise `python3 build.py`, push the changed `docs/` files, confirm
-the live link loads, and send Stephan one line with the link.
+Today (Central) = D, a Wednesday. In the Drive folder above, find `sermon-D-*.md`. If there is none,
+or it still has `draft: true`, stop quietly (if a draft is waiting, remind Stephan in one line that it
+needs his "publish"). Otherwise put it in `posts/` without the `sermon-` prefix, `python3 build.py`,
+push the post and the changed `docs/` files, confirm the live link loads, and send Stephan one line
+with the link.
    stephankilgore.com's "From the blog" section updates by itself from `latest.json`.
 
 ## Posts Stephan writes himself
