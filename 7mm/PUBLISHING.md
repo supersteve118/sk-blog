@@ -1,7 +1,9 @@
 # 7 Minutes of Manhood blog posts: Monday publishing
 
-Each 2027 7MM email goes out Monday at 6:00 AM Central (see `7mm/episodes.tsv`: episode, send date,
-YouTube id, Spotify id, email subject). The matching blog post goes public that same Monday morning.
+Each 2027 episode goes live on YouTube and Spotify Monday at 5:30 AM Central, and its description links to
+the blog post, so the post must load before 5:30 AM. The email follows at 6:00 AM. See `7mm/episodes.tsv`:
+episode, send date, YouTube id, Spotify id, email subject. Those ids are on Stephan's own channels, and
+`build.py` always uses them, even if a post's front matter still has an older id.
 
 Unpublished posts are kept private in Google Drive, folder
 "SK Blog - Scheduled 7MM posts (do not share)", id `1gBBKQganAjECJJhleqeaGXaROKAaHgxe`,

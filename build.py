@@ -43,6 +43,13 @@ def slugify(s):
 def words(text): return len(re.findall(r"\w+", text))
 
 # ---------------------------------------------------------------- load posts
+# Monday date -> (YouTube id, Spotify episode id) for each 7-Minute Manhood episode on Stephan's own channels
+EPISODES = {}
+if (ROOT / "7mm/episodes.tsv").exists():
+    for line in (ROOT / "7mm/episodes.tsv").read_text(encoding="utf-8").splitlines():
+        c = line.split("\t")
+        if len(c) >= 4: EPISODES[c[1]] = (c[2], c[3])
+
 def load_posts(include_drafts=False):
     posts = []
     for f in sorted(POSTS.glob("*.md")):
@@ -72,6 +79,8 @@ def load_posts(include_drafts=False):
                  url=f"/{slug}/", abs=f"{BASE}/{slug}/",
                  kind=fm.get("type", "sermon"))
         p["seo_title"] = fm.get("seo_title") or fm["title"]
+        if p["kind"] == "podcast" and d.isoformat() in EPISODES:  # the show's own YouTube and Spotify links, always from 7mm/episodes.tsv
+            fm["youtube"], fm["spotify"] = EPISODES[d.isoformat()]; p.update(youtube=fm["youtube"], spotify=fm["spotify"])
         yt = fm.get("youtube")
         p["image"] = fm.get("image") or (f"https://i.ytimg.com/vi/{yt}/maxresdefault.jpg" if yt else OG_DEFAULT)
         posts.append(p)
@@ -252,6 +261,7 @@ def page_post(p, posts, tags, draft_banner=False):
             sp = p.get("spotify")
             out += ('<div class="ep-links">' + (f'<a class="chip" href="https://open.spotify.com/episode/{esc(sp)}" target="_blank" rel="noopener">Listen on Spotify</a>' if sp else '')
                     + f'<a class="chip" href="https://www.youtube.com/watch?v={esc(yt)}" target="_blank" rel="noopener">Watch on YouTube</a>'
+                    + '<a class="chip" href="https://stephankilgore.com/apple" target="_blank" rel="noopener">Listen on Apple</a>'
                     + f'<a class="chip" href="{SUBSCRIBE}">Get it by email every Monday</a></div>')
     out += f'<div class="prose">{p["html"]}'
     if p["kind"] == "podcast":
