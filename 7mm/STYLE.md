@@ -1,4 +1,4 @@
-# How a 7 Minutes of Manhood blog post is written
+# How a 7-Minute Manhood blog post is written
 
 Source: only the episode's YouTube transcript (Stephan's own words). Nothing invented: no stories,
 numbers or quotes he didn't say. His voice, Assemblies of God theology. Scripture quoted exactly from
@@ -18,6 +18,8 @@ Shape (550 to 750 words):
 
 No em dashes. No stacked "not X but Y" lines, no rule-of-three padding. Never "going it alone".
 
+The show's title is always **7-Minute Manhood** (never "7 Minutes of Manhood").
+
 Front matter:
 
 ```
@@ -26,10 +28,10 @@ title: "<search-style question or statement>"
 seo_title: "<60 characters max, main phrase first>"
 description: "<140 to 158 characters: what the reader gets>"
 date: <the Monday it goes live, YYYY-MM-DD>
-series: 7 Minutes of Manhood
+series: 7-Minute Manhood
 episode: <number>
 scripture: <Book 1:1>
-tags: [7 Minutes of Manhood, Christian Men, <category>, <2 to 3 topics>, <Bible book>]
+tags: [7-Minute Manhood, Christian Men, <category>, <2 to 3 topics>, <Bible book>]
 youtube: <video id>
 spotify: <episode id, if there is one>
 video_title: "<YouTube title>"

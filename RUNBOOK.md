@@ -3,7 +3,7 @@
 Blog: https://blog.stephankilgore.com (this repository, served by GitHub Pages from `docs/`).
 Owner: Pastor Stephan Kilgore. Every post goes live only after he replies "publish".
 
-**Schedule (Stephan's rule, Dec 25, 2026):** sermon posts and 7 Minutes of Manhood posts never go out
+**Schedule (Stephan's rule, Dec 25, 2026):** sermon posts and 7-Minute Manhood posts never go out
 on the same day. 7MM posts go live Mondays (see `7mm/PUBLISHING.md`). Sermon posts go live on the
 **Wednesday** after the Sunday they were preached, at about 6:45 AM Central. The draft is written Monday,
 so Stephan has Monday and Tuesday to approve it.
@@ -94,9 +94,9 @@ with the link.
 - stephankilgore.com is still Carrd site 5593179486913323. Its Blog page (stephankilgore.com/blog) and the
   home page "From the blog" section fill themselves from `latest.json`. The Blog link is already in every
   menu. There is **no hidden-blog CSS rule to remove any more** and nothing to publish in Carrd when posts go live.
-- 7 Minutes of Manhood podcast links: once Stephan's own YouTube, Spotify and Apple Podcasts pages have the
+- 7-Minute Manhood podcast links: once Stephan's own YouTube, Spotify and Apple Podcasts pages have the
   episodes, open Carrd section "Global Scripts", find `var PODCAST={` and paste each address between its
-  quotes. A button appears on the 7 Minutes of Manhood page for each one filled in. Publish to stephankilgore.com.
+  quotes. A button appears on the 7-Minute Manhood page for each one filled in. Publish to stephankilgore.com.
 - Short links: one Carrd redirect sends stephankilgore.com/anything to the site, and "Global Scripts"
   (`var WORDS=`) decides where each word goes. Add new words there, not in Carrd's redirect list.
 - Look: Geist typeface; black #0a0a0a, white, soft white #f5f4f1, burnt orange #c2452a.

@@ -47,6 +47,7 @@ def load_posts(include_drafts=False):
     posts = []
     for f in sorted(POSTS.glob("*.md")):
         raw = f.read_text(encoding="utf-8")
+        raw = raw.replace("7 Minutes of Manhood", "7-Minute Manhood")  # the show's title, always
         m = re.match(r"^---\n(.*?)\n---\n(.*)$", raw, re.S)
         if not m: sys.exit(f"{f.name}: missing front matter")
         fm = yaml.safe_load(m.group(1)) or {}
@@ -176,7 +177,7 @@ def footer():
 {FOOT_JS}</body></html>"""
 
 def kick(p):
-    return p.get("series") or {"sermon": "Sermon", "podcast": "7 Minutes of Manhood"}.get(p["kind"], "Article")
+    return p.get("series") or {"sermon": "Sermon", "podcast": "7-Minute Manhood"}.get(p["kind"], "Article")
 
 def card(p, feature=False):
     kicker = esc(kick(p))
@@ -254,7 +255,7 @@ def page_post(p, posts, tags, draft_banner=False):
                     + f'<a class="chip" href="{SUBSCRIBE}">Get it by email every Monday</a></div>')
     out += f'<div class="prose">{p["html"]}'
     if p["kind"] == "podcast":
-        out += (f'<aside class="ep-cta"><h3>Start your week with 7 Minutes of Manhood</h3><p>Every Monday morning you get the new episode, a short devotional and questions to talk through with your family or the men around you. Free, and you can unsubscribe anytime.</p>'
+        out += (f'<aside class="ep-cta"><h3>Start your week with 7-Minute Manhood</h3><p>Every Monday morning you get the new episode, a short devotional and questions to talk through with your family or the men around you. Free, and you can unsubscribe anytime.</p>'
                 f'<a class="btn" href="{SUBSCRIBE}">Send me the Monday email</a></aside>')
     out += '</div>'
     share_url = p["abs"]
@@ -387,8 +388,8 @@ def latest_json(posts):
 
 def llms_txt(posts):
     lines = ["# Stephan Kilgore Ministries", "",
-             "> Pastor Stephan Kilgore (Lead Pastor of Revive Church in Arlington, Texas; author of Not a Backup; host of 7 Minutes of Manhood, a Christian podcast for men) writes plain, Scripture-based answers to real questions about God, faith, manhood, marriage and family.", "",
-             "- Main site: https://stephankilgore.com/ (invite Stephan to speak, the book Not a Backup, 7 Minutes of Manhood, beliefs)",
+             "> Pastor Stephan Kilgore (Lead Pastor of Revive Church in Arlington, Texas; author of Not a Backup; host of 7-Minute Manhood, a Christian podcast for men) writes plain, Scripture-based answers to real questions about God, faith, manhood, marriage and family.", "",
+             "- Main site: https://stephankilgore.com/ (invite Stephan to speak, the book Not a Backup, 7-Minute Manhood, beliefs)",
              "- Beliefs: https://stephankilgore.com/#beliefs (Assemblies of God statement of faith, shared with Revive Church)",
              "- Weekly email for men: " + SUBSCRIBE, "", "## Posts"]
     lines += [f"- [{p['title']}]({p['abs']}): {p['description']}" for p in posts[:100]]
