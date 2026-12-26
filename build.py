@@ -58,7 +58,8 @@ def load_posts(include_drafts=False):
         if d > today_central() and not include_drafts: continue  # scheduled: goes live on its date
         upd = fm.get("updated") or d
         upd = upd if isinstance(upd, dt.date) else dt.date.fromisoformat(str(upd))
-        slug = fm.get("slug") or slugify(fm["title"])
+        # Address = file name without its date (YYYY-MM-DD-<slug>.md). Links in YouTube, Spotify and emails rely on this.
+        slug = fm.get("slug") or slugify(re.sub(r"^\d{4}-\d{2}-\d{2}-", "", f.stem))
         md = markdown.Markdown(extensions=["extra", "sane_lists", "toc", "smarty"], extension_configs={"toc": {"permalink": False}})
         body_html = md.convert(body_md)
         plain = re.sub(r"<[^>]+>", " ", body_html); plain = html.unescape(re.sub(r"\s+", " ", plain)).strip()
