@@ -29,6 +29,7 @@ PORTRAIT = "https://lh3.googleusercontent.com/d/1KEweqVfpzvU_MmKxAueO_RbivY0PlvG
 OG_DEFAULT = "https://lh3.googleusercontent.com/d/1_GSD-4WqsvYfsJ5AhxA0YLn7h1yleXlB=w1200-rj"
 FAVICON = "https://lh3.googleusercontent.com/d/15EAG3PfnXWFuCC__CoHiV13tLyZni-qn=w96"
 SUBSCRIBE = "https://stephankilgore.com/subscribe"
+WEDNESDAY = "https://stephankilgore.com/wednesday"  # opens the "A word from Stephan" sign-up form
 
 def today_central(): return dt.datetime.now(TZ).date()
 
@@ -267,6 +268,9 @@ def page_post(p, posts, tags, draft_banner=False):
     if p["kind"] == "podcast":
         out += (f'<aside class="ep-cta"><h3>Start your week with 7-Minute Manhood</h3><p>Every Monday morning you get the new episode, a short devotional and questions to talk through with your family or the men around you. Free, and you can unsubscribe anytime.</p>'
                 f'<a class="btn" href="{SUBSCRIBE}">Send me the Monday email</a></aside>')
+    else:
+        out += (f'<aside class="ep-cta"><h3>Get a word like this every Wednesday.</h3><p>I\'ll send you one short note with Scripture and something you can do with it that same day. It\'s free, and you can unsubscribe anytime.</p>'
+                f'<a class="btn" href="{WEDNESDAY}">Send it to me</a></aside>')
     out += '</div>'
     share_url = p["abs"]
     q = lambda s: re.sub(r"[^A-Za-z0-9\-_.~]", lambda m: "%%%02X" % ord(m.group()) if ord(m.group()) < 128 else "".join("%%%02X" % b for b in m.group().encode()), s)
